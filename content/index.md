@@ -36,13 +36,13 @@ Get started
 ---
 
 code: |
-curl "https://re-demoapi.netlify.app/api/users?perPage=2"
+curl "https://re-demoapi.netlify.app/api/ecommerce/users?perPage=2"
 filename: Terminal
 
 ---
 
 ```bash [Terminal]
-curl "https://re-demoapi.netlify.app/api/users?perPage=2"
+curl "https://re-demoapi.netlify.app/api/ecommerce/users?perPage=2"
 ```
 
 :::
@@ -60,7 +60,7 @@ Datasets
 icon: i-lucide-users
 title: Users
 description: Accounts with role, plan, location, and activity fields.
-to: /endpoints/users
+to: /ecommerce/users
 
 ---
 
@@ -84,7 +84,7 @@ to: /endpoints/cars
 icon: i-lucide-package
 title: Products
 description: Catalog items with pricing, stock, and warehouse fields.
-to: /endpoints/products
+to: /ecommerce/products
 
 ---
 
@@ -96,7 +96,7 @@ to: /endpoints/products
 icon: i-lucide-receipt
 title: Invoices
 description: Billing records with line items, tax, and payment status.
-to: /endpoints/invoices
+to: /ecommerce/invoices
 
 ---
 
@@ -108,7 +108,7 @@ to: /endpoints/invoices
 icon: i-lucide-credit-card
 title: Transactions
 description: Bank activity with merchant, account, and signed amounts.
-to: /endpoints/transactions
+to: /ecommerce/transactions
 
 ---
 

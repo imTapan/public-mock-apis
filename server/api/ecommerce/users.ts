@@ -1,5 +1,5 @@
-import { users } from '../data/users'
-import { queryDataset } from '../utils/query-dataset'
+import { users } from '../../data/ecommerce/users'
+import { queryDataset } from '../../utils/query-dataset'
 
 export default defineEventHandler((event) => {
   return queryDataset(users, getQuery(event), {

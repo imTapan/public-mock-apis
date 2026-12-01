@@ -1,5 +1,5 @@
-import { invoices } from '../data/invoices'
-import { queryDataset } from '../utils/query-dataset'
+import { invoices } from '../../data/ecommerce/invoices'
+import { queryDataset } from '../../utils/query-dataset'
 
 export default defineEventHandler((event) => {
   return queryDataset(invoices, getQuery(event), {
