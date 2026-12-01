@@ -1,4 +1,4 @@
-# Demo APIs
+# Public Mock APIs
 
 ### Deployments
 

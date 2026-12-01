@@ -56,11 +56,11 @@ export default defineNuxtConfig({
 
   llms: {
     domain: 'https://re-demoapi.netlify.app',
-    title: 'Demo APIs',
+    title: 'Public Mock APIs',
     description: 'Static REST APIs for users, cars, products, invoices, and transactions.',
     full: {
-      title: 'Demo APIs - Full Documentation',
-      description: 'This is the full documentation for the Demo APIs.'
+      title: 'Public Mock APIs - Full Documentation',
+      description: 'This is the full documentation for the Public Mock APIs.'
     },
     sections: [
       {

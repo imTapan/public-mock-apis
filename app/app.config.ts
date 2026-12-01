@@ -12,10 +12,10 @@ export default defineAppConfig({
     }
   },
   seo: {
-    siteName: 'Demo APIs'
+    siteName: 'Public Mock APIs'
   },
   header: {
-    title: 'Demo APIs',
+    title: 'Public Mock APIs',
     to: '/',
     logo: {
       alt: '',
@@ -27,7 +27,7 @@ export default defineAppConfig({
     links: []
   },
   footer: {
-    credits: `Demo APIs • © ${new Date().getFullYear()}`,
+    credits: `Public Mock APIs • © ${new Date().getFullYear()}`,
     colorMode: false,
     links: []
   },
