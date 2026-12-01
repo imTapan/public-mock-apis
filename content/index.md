@@ -14,7 +14,7 @@ orientation: horizontal
 REST endpoints for [frontend demos]{.text-primary}.
 
 #description
-Five static datasets with search, sort, and pagination. CORS is open, no API key needed.
+Eight static datasets with search, sort, and pagination. CORS is open, no API key needed.
 
 #links
   :::u-button
@@ -82,6 +82,30 @@ Datasets
   title: Transactions
   description: Bank activity with merchant, account, and signed amounts.
   to: /endpoints/transactions
+  ---
+  :::
+  :::u-page-card
+  ---
+  icon: i-lucide-briefcase
+  title: Employees
+  description: Staff records with department, salary, and manager fields.
+  to: /endpoints/employees
+  ---
+  :::
+  :::u-page-card
+  ---
+  icon: i-lucide-clapperboard
+  title: Movies
+  description: Films with genres, cast, ratings, and box office data.
+  to: /endpoints/movies
+  ---
+  :::
+  :::u-page-card
+  ---
+  icon: i-lucide-book-open
+  title: Books
+  description: Titles with authors, genres, pricing, and stock status.
+  to: /endpoints/books
   ---
   :::
 ::

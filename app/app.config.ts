@@ -22,8 +22,8 @@ export default defineAppConfig({
       light: '',
       dark: ''
     },
-    search: true,
-    colorMode: true,
+    search: false,
+    colorMode: false,
     links: []
   },
   footer: {
