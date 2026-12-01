@@ -1,26 +1,26 @@
-import { users } from "../data/users";
-import { queryDataset } from "../utils/query-dataset";
+import { users } from '../data/users'
+import { queryDataset } from '../utils/query-dataset'
 
 export default defineEventHandler((event) => {
   return queryDataset(users, getQuery(event), {
     searchFields: [
-      "name",
-      "firstName",
-      "lastName",
-      "email",
-      "phone",
-      "status",
-      "role",
-      "department",
-      "plan",
-      "device",
-      "referralSource",
-      "tags",
-      "bio",
-      "location.city",
-      "location.country",
-      "location.timezone",
+      'name',
+      'firstName',
+      'lastName',
+      'email',
+      'phone',
+      'status',
+      'role',
+      'department',
+      'plan',
+      'device',
+      'referralSource',
+      'tags',
+      'bio',
+      'location.city',
+      'location.country',
+      'location.timezone'
     ],
-    defaultSortField: "name",
-  });
-});
+    defaultSortField: 'name'
+  })
+})
