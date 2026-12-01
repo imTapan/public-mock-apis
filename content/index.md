@@ -14,7 +14,7 @@ description: Static REST APIs with search, sort, and pagination for frontend dem
 REST endpoints for [frontend demos]{.text-primary}.
 
 #description
-Eight static datasets, plus a group of related e-commerce datasets, with search, sort, and pagination. CORS is open, no API key needed.
+Eight static datasets, plus related groups for e-commerce, banking, healthcare, food delivery, and real estate, with search, sort, and pagination. CORS is open, no API key needed.
 
 #links
 :::u-button
@@ -36,13 +36,13 @@ Get started
 ---
 
 code: |
-curl "https://re-demoapi.netlify.app/api/ecommerce/users?perPage=2"
+curl "https://public-mock-apis.netlify.app/api/ecommerce/users?perPage=2"
 filename: Terminal
 
 ---
 
 ```bash [Terminal]
-curl "https://re-demoapi.netlify.app/api/ecommerce/users?perPage=2"
+curl "https://public-mock-apis.netlify.app/api/ecommerce/users?perPage=2"
 ```
 
 :::
@@ -157,6 +157,54 @@ icon: i-lucide-shopping-cart
 title: E-commerce
 description: Categories, customers, orders, shipments, reviews, and coupons.
 to: /ecommerce/overview
+
+---
+
+:::
+:::u-page-card
+
+---
+
+icon: i-lucide-landmark
+title: Banking
+description: Customers, accounts, cards, transactions, loans, and beneficiaries.
+to: /banking/overview
+
+---
+
+:::
+:::u-page-card
+
+---
+
+icon: i-lucide-heart-pulse
+title: Healthcare
+description: Doctors, patients, appointments, prescriptions, and lab reports.
+to: /healthcare/overview
+
+---
+
+:::
+:::u-page-card
+
+---
+
+icon: i-lucide-utensils-crossed
+title: Food delivery
+description: Restaurants, dishes, orders, riders, and reviews.
+to: /food/overview
+
+---
+
+:::
+:::u-page-card
+
+---
+
+icon: i-lucide-building
+title: Real estate
+description: Properties, agents, inquiries, and viewings.
+to: /realestate/overview
 
 ---
 

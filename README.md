@@ -2,4 +2,4 @@
 
 ### Deployments
 
-> re-demoapi.netlify.app
+> public-mock-apis.netlify.app
