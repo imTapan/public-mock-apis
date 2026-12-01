@@ -1,5 +1,5 @@
-# Demo APIs
+# Public Mock APIs
 
 ### Deployments
 
-> re-demoapi.netlify.app
+> public-mock-apis.netlify.app
