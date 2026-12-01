@@ -1,135 +1,160 @@
 <template>
-  <div class="page">
-    <header class="header">
-      <p class="eyebrow">Demo APIs</p>
-      <h1>REST endpoints for frontend demos</h1>
-      <p class="lede">
-        Five static datasets with search, sort, and pagination. CORS is open.
-      </p>
-      <nav class="nav">
-        <a v-for="api in apis" :key="api.id" :href="`#${api.id}`">
-          {{ api.title }}
-        </a>
-      </nav>
-    </header>
+  <UContainer class="max-w-3xl py-16">
+    <UPageHeader
+      headline="Demo APIs"
+      title="REST endpoints for frontend demos"
+      description="Five static datasets with search, sort, and pagination. CORS is open."
+    >
+      <template #links>
+        <UButton
+          v-for="api in apis"
+          :key="api.id"
+          :to="`#${api.id}`"
+          :label="api.title"
+          color="neutral"
+          variant="outline"
+          size="sm"
+        />
+        <UColorModeButton />
+      </template>
+    </UPageHeader>
 
-    <section class="card">
-      <h2>Base URL</h2>
-      <code>{{ baseUrl }}</code>
-    </section>
+    <div class="flex flex-col gap-6 mt-8">
+      <UCard>
+        <template #header>
+          <h2 class="font-semibold">Base URL</h2>
+        </template>
+        <UButton
+          :label="baseUrl"
+          color="neutral"
+          variant="subtle"
+          class="font-mono"
+          icon="i-lucide-copy"
+          trailing
+          @click="copy(baseUrl)"
+        />
+      </UCard>
 
-    <section class="card">
-      <h2>Query parameters</h2>
-      <p class="hint">
-        All endpoints accept the same query string.
-        <code class="inline">sortOrder</code> defaults to
-        <code class="inline">asc</code>, except transactions
-        (<code class="inline">desc</code>).
-      </p>
-      <table>
-        <thead>
-          <tr>
-            <th>Parameter</th>
-            <th>Type</th>
-            <th>Default</th>
-            <th>Description</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td><code>search</code></td>
-            <td>string</td>
-            <td>—</td>
-            <td>Case-insensitive filter</td>
-          </tr>
-          <tr>
-            <td><code>currentPage</code></td>
-            <td>number</td>
-            <td>1</td>
-            <td>Page number</td>
-          </tr>
-          <tr>
-            <td><code>perPage</code></td>
-            <td>number</td>
-            <td>5</td>
-            <td>Items per page</td>
-          </tr>
-          <tr>
-            <td><code>sortField</code></td>
-            <td>string</td>
-            <td>varies</td>
-            <td>Field to sort by</td>
-          </tr>
-          <tr>
-            <td><code>sortOrder</code></td>
-            <td>string</td>
-            <td>asc</td>
-            <td><code>asc</code> or <code>desc</code></td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
+      <UCard>
+        <template #header>
+          <h2 class="font-semibold">Query parameters</h2>
+          <p class="text-sm text-muted mt-1">
+            All endpoints accept the same query string. <UKbd>sortOrder</UKbd>
+            defaults to <UKbd>asc</UKbd>, except transactions
+            (<UKbd>desc</UKbd>).
+          </p>
+        </template>
+        <UTable :data="paramRows" :columns="paramColumns" />
+      </UCard>
 
-    <section class="card">
-      <h2>Response</h2>
-      <pre>{
+      <UCard>
+        <template #header>
+          <h2 class="font-semibold">Response</h2>
+        </template>
+        <ProsePre class="my-0">{{ responseShape }}</ProsePre>
+      </UCard>
+
+      <UCard v-for="api in apis" :id="api.id" :key="api.id" class="scroll-mt-6">
+        <template #header>
+          <div class="flex items-center justify-between gap-4">
+            <h2 class="font-semibold">{{ api.title }}</h2>
+            <UBadge :label="`${api.count} records`" color="neutral" variant="subtle" />
+          </div>
+          <p class="text-sm text-muted mt-1">{{ api.summary }}</p>
+        </template>
+
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-2 font-mono text-sm">
+            <UBadge label="GET" color="neutral" />
+            {{ api.path }}
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase text-muted mb-2">Status values</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <UBadge v-for="s in api.statuses" :key="s" :label="s" variant="subtle" />
+              <UBadge
+                v-for="t in api.types || []"
+                :key="t"
+                :label="`type: ${t}`"
+                color="neutral"
+                variant="outline"
+              />
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase text-muted mb-2">Search</h3>
+            <div class="flex flex-wrap gap-1.5">
+              <UBadge v-for="f in api.search" :key="f" :label="f" color="neutral" variant="subtle" />
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase text-muted mb-2">
+              Sort
+              <span class="normal-case font-normal">· default {{ api.defaultSort }}</span>
+            </h3>
+            <div class="flex flex-wrap gap-1.5">
+              <UBadge v-for="f in api.sort" :key="f" :label="f" color="neutral" variant="subtle" />
+            </div>
+          </div>
+
+          <div>
+            <h3 class="text-xs font-semibold uppercase text-muted mb-2">Example</h3>
+            <UButton
+              :label="baseUrl + api.example"
+              color="neutral"
+              variant="subtle"
+              class="font-mono break-all text-left"
+              icon="i-lucide-copy"
+              trailing
+              @click="copy(baseUrl + api.example)"
+            />
+          </div>
+
+          <ProsePre class="my-0">{{ api.response }}</ProsePre>
+        </div>
+      </UCard>
+    </div>
+
+    <USeparator class="mt-10" />
+    <footer class="py-4 text-sm">
+      <ULink to="https://github.com/imTapan" target="_blank" class="text-muted">
+        github.com/imTapan
+      </ULink>
+    </footer>
+  </UContainer>
+</template>
+<script setup>
+const baseUrl = "https://re-demoapi.netlify.app";
+
+const toast = useToast();
+const copy = async (text) => {
+  await navigator.clipboard.writeText(text);
+  toast.add({ title: "Copied", description: text, color: "success" });
+};
+const paramColumns = [
+  { accessorKey: "parameter", header: "Parameter" },
+  { accessorKey: "type", header: "Type" },
+  { accessorKey: "default", header: "Default" },
+  { accessorKey: "description", header: "Description" },
+];
+const paramRows = [
+  { parameter: "search", type: "string", default: "—", description: "Case-insensitive filter" },
+  { parameter: "currentPage", type: "number", default: "1", description: "Page number" },
+  { parameter: "perPage", type: "number", default: "5", description: "Items per page" },
+  { parameter: "sortField", type: "string", default: "varies", description: "Field to sort by" },
+  { parameter: "sortOrder", type: "string", default: "asc", description: "asc or desc" },
+];
+const responseShape = `{
   "items": [],
   "meta": {
     "total": 0,
     "currentPage": 1,
     "perPage": 5
   }
-}</pre>
-    </section>
-
-    <section
-      v-for="api in apis"
-      :id="api.id"
-      :key="api.id"
-      class="card endpoint"
-    >
-      <div class="endpoint-head">
-        <h2>{{ api.title }}</h2>
-        <span class="count">{{ api.count }} records</span>
-      </div>
-      <p class="hint">{{ api.summary }}</p>
-      <p class="path"><span class="method">GET</span> {{ api.path }}</p>
-
-      <h3>Status values</h3>
-      <p class="fields">
-        {{ statusLine(api) }}
-      </p>
-
-      <h3>Search</h3>
-      <p class="fields">{{ api.search.join(", ") }}</p>
-
-      <h3>Sort</h3>
-      <p class="fields">
-        {{ api.sort.join(", ") }}
-        <span class="muted">· default {{ api.defaultSort }}</span>
-      </p>
-
-      <h3>Example</h3>
-      <code>{{ baseUrl }}{{ api.example }}</code>
-      <pre>{{ api.response }}</pre>
-    </section>
-
-    <footer class="footer">
-      <a href="https://github.com/imTapan" target="_blank" rel="noopener">
-        github.com/imTapan
-      </a>
-    </footer>
-  </div>
-</template>
-
-<script setup>
-const baseUrl = "https://re-demoapi.netlify.app";
-
-const statusLine = (api) => {
-  const statuses = api.statuses.join(", ");
-  return api.types ? `${statuses} · type: ${api.types.join(", ")}` : statuses;
-};
-
+}`;
 const apis = [
   {
     id: "users",
@@ -451,224 +476,3 @@ useHead({
 });
 </script>
 
-<style scoped>
-.page {
-  max-width: 760px;
-  margin: 0 auto;
-  padding: 4rem 1.5rem 5rem;
-  background: #fff;
-  color: #171717;
-  font-family:
-    Inter,
-    ui-sans-serif,
-    system-ui,
-    -apple-system,
-    sans-serif;
-}
-
-.header {
-  margin-bottom: 2.5rem;
-}
-
-.eyebrow {
-  margin: 0 0 0.5rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: #737373;
-}
-
-h1 {
-  margin: 0 0 0.75rem;
-  font-size: 2rem;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-}
-
-.lede {
-  margin: 0 0 1.5rem;
-  color: #525252;
-  font-size: 1rem;
-  line-height: 1.6;
-}
-
-.nav {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.nav a {
-  padding: 0.35rem 0.7rem;
-  border: 1px solid #e5e5e5;
-  border-radius: 999px;
-  color: #171717;
-  font-size: 0.8125rem;
-  text-decoration: none;
-}
-
-.nav a:hover {
-  background: #fafafa;
-}
-
-.card {
-  margin-bottom: 1.25rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid #ececec;
-}
-
-.card h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-}
-
-.card h3 {
-  margin: 1.25rem 0 0.4rem;
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: #737373;
-}
-
-.hint {
-  margin: 0 0 1rem;
-  color: #525252;
-  font-size: 0.9375rem;
-  line-height: 1.5;
-}
-
-.endpoint {
-  scroll-margin-top: 1.5rem;
-}
-
-.endpoint-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
-code.inline {
-  display: inline;
-  margin: 0;
-  padding: 0.05rem 0.3rem;
-  word-break: normal;
-}
-
-.count {
-  font-size: 0.8125rem;
-  color: #737373;
-  white-space: nowrap;
-}
-
-.path {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin: 0 0 0.25rem;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.875rem;
-}
-
-.method {
-  padding: 0.1rem 0.4rem;
-  border-radius: 4px;
-  background: #171717;
-  color: #fff;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
-}
-
-.fields {
-  margin: 0;
-  color: #404040;
-  font-size: 0.875rem;
-  line-height: 1.55;
-}
-
-.muted {
-  color: #a3a3a3;
-}
-
-code {
-  display: block;
-  margin: 0 0 0.75rem;
-  padding: 0.75rem 0.9rem;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  border-radius: 8px;
-  color: #171717;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.8125rem;
-  line-height: 1.5;
-  overflow-x: auto;
-  word-break: break-all;
-}
-
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 0.875rem;
-}
-
-th,
-td {
-  padding: 0.65rem 0.5rem;
-  border-bottom: 1px solid #f0f0f0;
-  text-align: left;
-  vertical-align: top;
-}
-
-th {
-  font-size: 0.75rem;
-  font-weight: 600;
-  color: #737373;
-}
-
-td code {
-  display: inline;
-  margin: 0;
-  padding: 0.1rem 0.35rem;
-  border-radius: 4px;
-  word-break: normal;
-}
-
-pre {
-  margin: 0;
-  padding: 1rem;
-  background: #fafafa;
-  border: 1px solid #f0f0f0;
-  border-radius: 8px;
-  color: #262626;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: 0.78rem;
-  line-height: 1.55;
-  overflow-x: auto;
-}
-
-.footer {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #ececec;
-  font-size: 0.8125rem;
-}
-
-.footer a {
-  color: #737373;
-  text-decoration: none;
-}
-
-.footer a:hover {
-  color: #171717;
-}
-
-:global(html, body) {
-  background: #fff;
-  margin: 0;
-}
-</style>
